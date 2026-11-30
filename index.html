@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schema Scanner</title>
+<title>Free SEO Tools: Schema Scanner &amp; Page Clarity Scanner</title>
 <style>
   :root{--bg:#faf8f5;--card:#fff;--text:#1f2328;--muted:#6b7280;--line:#e3ded6;--accent:#2f6f5e;--accent-text:#fff;--err:#b42318;--warn:#b54708;--info:#1d5fa8;--ok:#2f6f5e;--code:#f3f0ea}
   @media (prefers-color-scheme:dark){:root{--bg:#16181a;--card:#1e2124;--text:#e8e6e3;--muted:#9aa0a6;--line:#33383d;--accent:#5fb89f;--accent-text:#10211c;--err:#ff8a80;--warn:#ffb74d;--info:#7db7f0;--ok:#5fb89f;--code:#14171a}}
@@ -53,9 +53,67 @@
   #progBar.stopped{background:var(--warn)}
   @keyframes slide{from{margin-left:0}to{margin-left:65%}}
   .ok{color:var(--ok)}
+  .apptabs{max-width:1000px;margin:24px auto 0;padding:0 16px;display:flex;gap:6px}
+  .apptabs button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .apptabs button.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+</style>
+<style>
+  /* Page Clarity Scanner (Applied GEO Consulting) — scoped to #toolGeo so it can't affect the Schema Scanner above */
+  #toolGeo{--geo-bg:#f6f5f1;--geo-card:#ffffff;--geo-ink:#1c1f1d;--geo-muted:#5d645f;--geo-line:#dcdad2;
+    --geo-accent:#2f5d46;--geo-accent-ink:#ffffff;--geo-pass:#2f7a4b;--geo-warn:#a06a00;--geo-fail:#b3362d;
+    --geo-pass-bg:#e6f2ea;--geo-warn-bg:#fbf0d9;--geo-fail-bg:#f8e5e3;
+    background:var(--geo-bg);color:var(--geo-ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0}
+  @media (prefers-color-scheme: dark){
+    #toolGeo{--geo-bg:#151816;--geo-card:#1e2220;--geo-ink:#ecefec;--geo-muted:#9aa39d;--geo-line:#333937;
+      --geo-accent:#6fb58d;--geo-accent-ink:#0f1a14;--geo-pass:#6fcf93;--geo-warn:#e3b24f;--geo-fail:#ef857c;
+      --geo-pass-bg:#1d3125;--geo-warn-bg:#33291a;--geo-fail-bg:#3a2220}
+  }
+  #toolGeo *{box-sizing:border-box}
+  #toolGeo main{max-width:820px;margin:0 auto;padding:32px 16px 64px}
+  #toolGeo h1{font-size:1.6rem;margin:0 0 4px}
+  #toolGeo .sub{color:var(--geo-muted);margin:0 0 24px}
+  #toolGeo .card{background:var(--geo-card);border:1px solid var(--geo-line);border-radius:10px;padding:20px;margin-bottom:16px}
+  #toolGeo label{display:block;font-weight:600;margin:0 0 6px}
+  #toolGeo .hint{color:var(--geo-muted);font-size:0.875rem;font-weight:400}
+  #toolGeo input[type=text]{width:100%;padding:11px 12px;font:inherit;color:var(--geo-ink);background:var(--geo-bg);border:1px solid var(--geo-line);border-radius:8px}
+  #toolGeo input[type=text]:focus{outline:2px solid var(--geo-accent);outline-offset:1px}
+  #toolGeo .field{margin-bottom:16px}
+  #toolGeo button{font:inherit;font-weight:600;padding:11px 22px;border:0;border-radius:8px;background:var(--geo-accent);color:var(--geo-accent-ink);cursor:pointer}
+  #toolGeo button:disabled{opacity:0.6;cursor:wait}
+  #toolGeo .error{background:var(--geo-fail-bg);color:var(--geo-fail);border:1px solid var(--geo-fail);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+  #toolGeo .note{background:var(--geo-warn-bg);color:var(--geo-warn);border:1px solid var(--geo-warn);border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.95rem}
+  #toolGeo .scores{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){#toolGeo .scores{grid-template-columns:1fr}}
+  #toolGeo .score{text-align:center}
+  #toolGeo .score .num{font-size:3rem;font-weight:700;line-height:1.1}
+  #toolGeo .score .name{font-weight:600}
+  #toolGeo .score .verdict{color:var(--geo-muted);font-size:0.95rem}
+  #toolGeo .pass-t{color:var(--geo-pass)} #toolGeo .warn-t{color:var(--geo-warn)} #toolGeo .fail-t{color:var(--geo-fail)}
+  #toolGeo h2{font-size:1.1rem;margin:0 0 12px}
+  #toolGeo .check{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--geo-line)}
+  #toolGeo .check:first-of-type{border-top:0}
+  #toolGeo .pill{align-self:start;text-align:center;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:3px 0;border-radius:6px}
+  #toolGeo .pill.pass{background:var(--geo-pass-bg);color:var(--geo-pass)}
+  #toolGeo .pill.warn{background:var(--geo-warn-bg);color:var(--geo-warn)}
+  #toolGeo .pill.fail{background:var(--geo-fail-bg);color:var(--geo-fail)}
+  #toolGeo .check .t{font-weight:600}
+  #toolGeo .check .d{color:var(--geo-muted);font-size:0.95rem}
+  #toolGeo .check .f{font-size:0.95rem;margin-top:4px}
+  #toolGeo ol.fixes{margin:0;padding-left:20px}
+  #toolGeo ol.fixes li{margin-bottom:8px}
+  #toolGeo .quote{background:var(--geo-bg);border-left:3px solid var(--geo-accent);padding:10px 12px;border-radius:4px;font-size:0.95rem}
+  #toolGeo .meta{color:var(--geo-muted);font-size:0.875rem;word-break:break-all}
+  #toolGeo .kw{display:inline-block;background:var(--geo-bg);border:1px solid var(--geo-line);border-radius:999px;padding:1px 10px;margin:0 4px 4px 0;font-size:0.875rem}
+  #toolGeo [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div class="apptabs">
+  <button id="toolTabSchema" type="button" class="on">Schema Scanner</button>
+  <button id="toolTabGeo" type="button">Page Clarity Scanner</button>
+</div>
+
+<section id="toolSchema">
 <main>
   <h1>Schema Scanner</h1>
   <p class="sub">Scan a website's structured data (JSON-LD, microdata, RDFa), see what each page has, get suggested fixes, and copy a ready-made AI prompt. Runs entirely in your browser. No AI credits used.</p>
@@ -131,6 +189,29 @@
     <div id="pages"></div>
   </div>
 </main>
+</section>
+
+<section id="toolGeo" class="hide">
+<main>
+  <h1>Applied GEO Consulting</h1>
+  <p class="sub">Page Clarity Scanner: checks whether a page makes its purpose obvious and answers your main question early.</p>
+
+  <form id="geoForm" class="card" novalidate>
+    <div class="field">
+      <label for="geoUrl">Website link</label>
+      <input id="geoUrl" type="text" inputmode="url" autocomplete="off" placeholder="https://example.com/page">
+    </div>
+    <div class="field">
+      <label for="geoQuestion">Main question this page should answer <span class="hint">(what a visitor is asking)</span></label>
+      <input id="geoQuestion" type="text" autocomplete="off" placeholder="How much does a cedar fence cost in Idaho Falls?">
+    </div>
+    <button id="geoGo" type="submit">Scan page</button>
+  </form>
+
+  <div id="geoError" class="error" hidden></div>
+  <div id="geoResults" hidden></div>
+</main>
+</section>
 
 <script>
 'use strict';
@@ -569,6 +650,7 @@ function render() {
   }));
   $('prompt').value = buildPrompt();
 }
+/* ---------- end Schema Scanner render() ---------- */
 
 /* ---------- wiring ---------- */
 function setTab(crawlMode) {
@@ -617,6 +699,148 @@ $('go').onclick = async () => {
   } catch (e) { log('Error: ' + e.message); progress('Stopped by an error - see log below', 0); $('progBar').classList.add('stopped'); }
   finally { $('go').disabled = false; $('stop').classList.add('hide'); }
 };
+</script>
+
+<script>
+/* ---------- Page Clarity Scanner (Applied GEO Consulting) ---------- */
+(function () {
+  var form = document.getElementById('geoForm');
+  var go = document.getElementById('geoGo');
+  var errBox = document.getElementById('geoError');
+  var out = document.getElementById('geoResults');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function tone(score) { return score >= 75 ? 'pass' : score >= 50 ? 'warn' : 'fail'; }
+
+  function scoreCard(title, block) {
+    var c = el('div', 'card score');
+    c.appendChild(el('div', 'name', title));
+    c.appendChild(el('div', 'num ' + tone(block.score) + '-t', String(block.score)));
+    c.appendChild(el('div', 'verdict', block.label));
+    return c;
+  }
+  function checksCard(title, block) {
+    var c = el('div', 'card');
+    c.appendChild(el('h2', null, title));
+    block.checks.forEach(function (ch) {
+      var row = el('div', 'check');
+      row.appendChild(el('div', 'pill ' + ch.status, ch.status));
+      var body = el('div');
+      body.appendChild(el('div', 't', ch.label));
+      body.appendChild(el('div', 'd', ch.detail));
+      if (ch.fix) body.appendChild(el('div', 'f', 'Fix: ' + ch.fix));
+      row.appendChild(body);
+      c.appendChild(row);
+    });
+    return c;
+  }
+
+  function render(r) {
+    out.textContent = '';
+    if (r.warnings && r.warnings.length) {
+      r.warnings.forEach(function (w) { out.appendChild(el('div', 'note', w)); });
+    }
+    var s = el('div', 'scores');
+    s.appendChild(scoreCard('Purpose is obvious', r.purpose));
+    s.appendChild(scoreCard('Answers the question early', r.answer));
+    out.appendChild(s);
+
+    var info = el('div', 'card');
+    info.appendChild(el('div', 'meta', 'Scanned: ' + r.url));
+    info.appendChild(el('div', 'meta', 'Words analyzed: ' + r.wordCount));
+    var kwWrap = el('div');
+    kwWrap.style.marginTop = '8px';
+    kwWrap.appendChild(el('span', 'hint', 'Key words taken from your question: '));
+    r.keywords.forEach(function (k) { kwWrap.appendChild(el('span', 'kw', k)); });
+    info.appendChild(kwWrap);
+    out.appendChild(info);
+
+    if (r.fixes.length) {
+      var f = el('div', 'card');
+      f.appendChild(el('h2', null, 'Top fixes, biggest impact first'));
+      var ol = el('ol', 'fixes');
+      r.fixes.forEach(function (x) {
+        var li = el('li');
+        var b = el('strong', null, x.label + ': ');
+        li.appendChild(b);
+        li.appendChild(document.createTextNode(x.fix));
+        ol.appendChild(li);
+      });
+      f.appendChild(ol);
+      out.appendChild(f);
+    } else {
+      var ok = el('div', 'card');
+      ok.appendChild(el('h2', null, 'No fixes needed'));
+      ok.appendChild(el('div', 'd', 'Every check passed for this page and question.'));
+      out.appendChild(ok);
+    }
+
+    out.appendChild(checksCard('Purpose checks', r.purpose));
+    out.appendChild(checksCard('Answer checks', r.answer));
+
+    var seen = el('div', 'card');
+    seen.appendChild(el('h2', null, 'What a visitor reads first'));
+    seen.appendChild(el('div', 'quote', r.firstWords || '(no text found)'));
+    if (r.answer.bestMatch) {
+      var h = el('h2', null, 'Closest passage to your question (about word ' + r.answer.bestMatch.position + ')');
+      h.style.marginTop = '16px';
+      seen.appendChild(h);
+      seen.appendChild(el('div', 'quote', r.answer.bestMatch.text));
+    }
+    out.appendChild(seen);
+    out.hidden = false;
+  }
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.hidden = false;
+    out.hidden = true;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errBox.hidden = true;
+    var url = document.getElementById('geoUrl').value.trim();
+    var question = document.getElementById('geoQuestion').value.trim();
+    if (!url) { showError('Enter a website link.'); return; }
+    if (!question) { showError('Enter the question the page should answer.'); return; }
+    go.disabled = true;
+    go.textContent = 'Scanning...';
+    fetch('/api/scan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: url, question: question })
+    }).then(function (res) {
+      return res.json().catch(function () { return { error: 'Unexpected response from the server.' }; });
+    }).then(function (data) {
+      if (data.error) showError(data.error); else render(data);
+    }).catch(function () {
+      showError('Could not reach the scanner. Check your connection and try again.');
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = 'Scan page';
+    });
+  });
+})();
+</script>
+
+<script>
+/* ---------- top-level tool tabs ---------- */
+(function () {
+  function setTool(showSchema) {
+    document.getElementById('toolTabSchema').classList.toggle('on', showSchema);
+    document.getElementById('toolTabGeo').classList.toggle('on', !showSchema);
+    document.getElementById('toolSchema').classList.toggle('hide', !showSchema);
+    document.getElementById('toolGeo').classList.toggle('hide', showSchema);
+  }
+  document.getElementById('toolTabSchema').onclick = function () { setTool(true); };
+  document.getElementById('toolTabGeo').onclick = function () { setTool(false); };
+})();
 </script>
 </body>
 </html>
